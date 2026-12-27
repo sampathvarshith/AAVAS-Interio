@@ -34,12 +34,25 @@ export async function POST(req: Request) {
       .toLowerCase();
     const filename = `${Date.now()}-${safeBase}`;
     const uploadsDir = path.join(process.cwd(), "public", "uploads");
-    await fs.mkdir(uploadsDir, { recursive: true });
-
     const buffer = Buffer.from(await file.arrayBuffer());
-    await fs.writeFile(path.join(uploadsDir, filename), buffer);
-
-    const url = `/uploads/${filename}`;
+    let url = `/uploads/${filename}`;
+    try {
+      await fs.mkdir(uploadsDir, { recursive: true });
+      await fs.writeFile(path.join(uploadsDir, filename), buffer);
+    } catch {
+      // Serverless / read-only filesystem fallback (e.g. Netlify Functions)
+      if (isImage && buffer.length <= 2 * 1024 * 1024) {
+        url = `data:${mime};base64,${buffer.toString("base64")}`;
+      } else {
+        return NextResponse.json(
+          {
+            error:
+              "File upload to local disk is unavailable in serverless mode. Configure Supabase Storage or upload assets under 2MB.",
+          },
+          { status: 501 }
+        );
+      }
+    }
     const asset = await registerMediaAsset({
       filename,
       url,

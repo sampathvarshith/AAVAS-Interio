@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { SEED_DATABASE } from "./seed-data";
@@ -19,24 +20,43 @@ import type {
   Service,
 } from "./types";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const IS_SERVERLESS = Boolean(
+  process.env.NETLIFY ||
+    process.env.AWS_LAMBDA_FUNCTION_NAME ||
+    process.env.VERCEL
+);
+
+const DATA_DIR = IS_SERVERLESS
+  ? path.join(os.tmpdir(), "aavasa-data")
+  : path.join(process.cwd(), "data");
 const DB_FILE = path.join(DATA_DIR, "aavasa-db.json");
 
+let memoryFallback: AavasaDatabase | null = null;
 let writeQueue: Promise<void> = Promise.resolve();
 
-async function ensureDbFile(): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
+async function ensureDbFile(): Promise<boolean> {
   try {
-    await fs.access(DB_FILE);
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    try {
+      await fs.access(DB_FILE);
+    } catch {
+      await fs.writeFile(DB_FILE, JSON.stringify(SEED_DATABASE, null, 2), "utf8");
+    }
+    return true;
   } catch {
-    await fs.writeFile(DB_FILE, JSON.stringify(SEED_DATABASE, null, 2), "utf8");
+    return false;
   }
 }
 
 export async function readDatabase(): Promise<AavasaDatabase> {
-  await ensureDbFile();
-  const raw = await fs.readFile(DB_FILE, "utf8");
+  const ready = await ensureDbFile();
+  if (!ready) {
+    if (!memoryFallback) memoryFallback = structuredClone(SEED_DATABASE);
+    return memoryFallback;
+  }
+
   try {
+    const raw = await fs.readFile(DB_FILE, "utf8");
     const parsed = JSON.parse(raw) as Partial<AavasaDatabase>;
     return {
       categories: parsed.categories ?? SEED_DATABASE.categories,
@@ -52,8 +72,8 @@ export async function readDatabase(): Promise<AavasaDatabase> {
       mediaAssets: parsed.mediaAssets ?? SEED_DATABASE.mediaAssets,
     };
   } catch {
-    await fs.writeFile(DB_FILE, JSON.stringify(SEED_DATABASE, null, 2), "utf8");
-    return structuredClone(SEED_DATABASE);
+    if (!memoryFallback) memoryFallback = structuredClone(SEED_DATABASE);
+    return memoryFallback;
   }
 }
 
@@ -63,9 +83,15 @@ export async function mutateDatabase<T>(
   const task = writeQueue.then(async () => {
     const db = await readDatabase();
     const result = await mutator(db);
-    const tmpFile = `${DB_FILE}.tmp`;
-    await fs.writeFile(tmpFile, JSON.stringify(db, null, 2), "utf8");
-    await fs.rename(tmpFile, DB_FILE);
+    memoryFallback = db;
+    try {
+      await fs.mkdir(DATA_DIR, { recursive: true });
+      const tmpFile = `${DB_FILE}.tmp`;
+      await fs.writeFile(tmpFile, JSON.stringify(db, null, 2), "utf8");
+      await fs.rename(tmpFile, DB_FILE);
+    } catch {
+      // In read-only environments, keep updated state in memoryFallback
+    }
     return result;
   });
   writeQueue = task.then(

@@ -39,6 +39,7 @@ export default async function ProjectDetailPage({
               </p>
               <SectionHeadingReveal
                 text={project.title}
+                as="h1"
                 className="font-display mt-3 text-4xl font-normal leading-tight text-white sm:text-5xl"
               />
               <p className="mt-4 text-base text-[var(--ink-light-muted)] sm:text-lg">

@@ -98,7 +98,7 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         isHomeTop
           ? "bg-gradient-to-b from-[var(--bg-dark)]/75 to-transparent text-[var(--ink-light)]"
           : "border-b border-[var(--border)] bg-[var(--bg-primary)]/95 text-[var(--ink)] backdrop-blur-sm"

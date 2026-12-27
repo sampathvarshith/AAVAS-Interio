@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -87,7 +87,7 @@ export function AdminDashboardClient({
     slug: "",
     tagline: "",
     description: "",
-    timelineEstimate: "4 â€“ 6 Weeks",
+    timelineEstimate: "4 – 6 Weeks",
     coverImage: "/media/gallery/highlights-crockery-unit.jpg",
   });
 
@@ -164,7 +164,7 @@ export function AdminDashboardClient({
       await refreshOverview();
       notify(message);
     } else {
-      notify("Save failed â€” check fields.");
+      notify("Save failed — check fields.");
     }
   };
 
@@ -211,13 +211,13 @@ export function AdminDashboardClient({
     <div className="min-h-screen bg-[var(--ivory)] text-[var(--ink)]">
       {/* Top Admin Bar */}
       <header className="sticky top-0 z-30 border-b border-[var(--umber)] bg-[var(--obsidian)] text-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between gap-2 py-2.5 px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <img src="/brand/logo.png" alt="AAVASA" className="h-9 w-auto" />
             <div>
               <p className="font-display text-lg font-semibold">AAVASA Studio CMS</p>
               <p className="text-[10px] tracking-wider text-[var(--brass-light)] uppercase">
-                {adminEmail} Â· {dbStatus.mode}
+                {adminEmail} · {dbStatus.mode}
               </p>
             </div>
           </div>
@@ -341,18 +341,18 @@ export function AdminDashboardClient({
                         </span>
                       </div>
                       <p className="mt-1 text-xs text-[var(--ink-muted)]">
-                        {enq.phone} {enq.email ? `Â· ${enq.email}` : ""} Â· {enq.city} Â·{" "}
+                        {enq.phone} {enq.email ? `· ${enq.email}` : ""} · {enq.city} ·{" "}
                         {enq.propertyType}
                       </p>
                       <p className="mt-2 text-sm text-[var(--ink)]">
-                        <strong>{enq.serviceInterest}</strong> â€”{" "}
+                        <strong>{enq.serviceInterest}</strong> —{" "}
                         {enq.estimatedMin && enq.estimatedMax
-                          ? `${formatINR(enq.estimatedMin)} â€“ ${formatINR(enq.estimatedMax)}`
+                          ? `${formatINR(enq.estimatedMin)} – ${formatINR(enq.estimatedMax)}`
                           : enq.budgetRange}
                       </p>
                       {enq.message && (
                         <p className="mt-2 text-xs text-[var(--ink-muted)]">
-                          â€œ{enq.message}â€
+                          “{enq.message}”
                         </p>
                       )}
                     </div>
@@ -517,7 +517,7 @@ export function AdminDashboardClient({
                     <div>
                       <p className="font-display text-lg font-semibold">{p.title}</p>
                       <p className="text-xs text-[var(--ink-muted)]">
-                        {p.category} Â· {p.location} Â· {p.areaSqft}
+                        {p.category} · {p.location} · {p.areaSqft}
                       </p>
                     </div>
                   </div>
@@ -681,7 +681,7 @@ export function AdminDashboardClient({
                   <div>
                     <p className="font-display text-lg font-semibold">{s.title}</p>
                     <p className="text-xs text-[var(--ink-muted)]">
-                      {s.timelineEstimate} Â· {s.tagline}
+                      {s.timelineEstimate} · {s.tagline}
                     </p>
                   </div>
                   <button
@@ -779,7 +779,7 @@ export function AdminDashboardClient({
                   <div>
                     <p className="font-display text-lg font-semibold">{b.title}</p>
                     <p className="text-xs text-[var(--ink-muted)]">
-                      {b.category} Â· {b.readTime}
+                      {b.category} · {b.readTime}
                     </p>
                   </div>
                   <button
@@ -984,7 +984,7 @@ export function AdminDashboardClient({
                   <h3 className="font-display text-xl font-semibold">{tier.name}</h3>
                   <div>
                     <label className="text-xs font-semibold uppercase">
-                      Rate / sq.ft (â‚¹)
+                      Rate / sq.ft (₹)
                     </label>
                     <input
                       type="number"
@@ -999,7 +999,7 @@ export function AdminDashboardClient({
                   </div>
                   <div>
                     <label className="text-xs font-semibold uppercase">
-                      Kitchen Base (â‚¹)
+                      Kitchen Base (₹)
                     </label>
                     <input
                       type="number"
@@ -1014,7 +1014,7 @@ export function AdminDashboardClient({
                   </div>
                   <div>
                     <label className="text-xs font-semibold uppercase">
-                      Wardrobe / Unit (â‚¹)
+                      Wardrobe / Unit (₹)
                     </label>
                     <input
                       type="number"

@@ -21,6 +21,18 @@
   --accent-light: #B5955D;    /* Soft Brushed Bronze */
   --cta-bg: #181715;          /* Primary Architectural Ink */
   --cta-text: #F8F6F1;        /* Primary CTA Text */
+
+  /* Backwards-compatible Token Aliases (used by Admin CMS) */
+  --ivory: var(--bg-primary);
+  --sand: var(--bg-alt);
+  --linen: var(--border);
+  --stone: var(--border);
+  --obsidian: var(--bg-dark);
+  --walnut: var(--bg-dark-elevated);
+  --umber: var(--border-dark);
+  --brass: var(--accent);
+  --brass-light: var(--accent-light);
+  --brass-deep: var(--accent);
 }
 
 @theme inline {

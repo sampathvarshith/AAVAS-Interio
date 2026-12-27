@@ -1,26 +1,102 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Restrained Architectural Surfaces */
+  --bg-primary: #F8F6F1;      /* Warm Alabaster Plaster */
+  --bg-alt: #EFECE5;          /* Honed Limestone */
+  --bg-surface: #FFFFFF;      /* Crisp Gallery White */
+  --bg-dark: #171614;         /* Charcoal Umber */
+  --bg-dark-elevated: #211F1C;/* Smoked Oak */
+
+  /* Typography & Borders */
+  --ink: #181715;             /* Deep Graphite */
+  --ink-muted: #5F5B54;       /* Muted Stone */
+  --ink-light: #F5F2EC;       /* Warm White on Dark */
+  --ink-light-muted: #ACA69C; /* Warm Grey on Dark */
+  --border: #DDD7CC;          /* Hairline Travertine */
+  --border-dark: #2E2B27;     /* Hairline on Dark */
+
+  /* Patinated Brand Accent (Derived from AAVASA Logo) */
+  --accent: #8B6D3B;          /* Patinated Antique Bronze */
+  --accent-light: #B5955D;    /* Soft Brushed Bronze */
+  --cta-bg: #181715;          /* Primary Architectural Ink */
+  --cta-text: #F8F6F1;        /* Primary CTA Text */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--bg-primary);
+  --color-sand: var(--bg-alt);
+  --color-linen: var(--border);
+  --color-stone: var(--border);
+  --color-obsidian: var(--bg-dark);
+  --color-walnut: var(--bg-dark-elevated);
+  --color-umber: var(--border-dark);
+  --color-brass: var(--accent);
+  --color-brass-light: var(--accent-light);
+  --color-brass-deep: var(--accent);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-dm-sans), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: rgba(139, 109, 59, 0.2);
+  color: var(--ink);
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+/* Subtle Architectural Underline */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

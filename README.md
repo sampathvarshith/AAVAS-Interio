@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AAVASA Interio — Architectural Interior Design & Turnkey Execution
+
+Full-stack web application and Studio CMS for **AAVASA Interio**, an architectural interior design and turnkey execution studio based in Visakhapatnam, Andhra Pradesh.
+
+## Features
+
+- **Editorial Brand Experience**: Derived from the AAVASA Interio mark—pairing warm alabaster (`#F8F6F1`), honed limestone (`#EFECE5`), deep graphite (`#181715`), charcoal umber (`#171614`), and patinated antique bronze (`#8B6D3B`) with `Cormorant Garamond` and `DM Sans` typography.
+- **3D Visualization & Site Walkthroughs**: Full-bleed 3D living visualization hero, four categorised project walkthrough videos with custom playback controls, and a full-screen image/video lightbox.
+- **Complete Public Routes**:
+  - `/` — Editorial Homepage
+  - `/design-gallery` & `/design-gallery/[category]` — Room-by-room archive with lightbox viewer
+  - `/services` & `/services/[slug]` — Turnkey capabilities & specifications
+  - `/modular-kitchens` & `/wardrobes` — Dedicated specialty pages
+  - `/projects` & `/projects/[slug]` — Portfolio case studies & walkthrough films
+  - `/how-it-works` — 5-stage execution methodology
+  - `/cost-estimator` — Interactive INR budget calculator with lead capture
+  - `/contact` — Consultation booking form & WhatsApp integration
+  - `/about`, `/blog`, `/blog/[slug]`, `/faq`, `/privacy-policy`, `/terms-and-conditions`
+- **Backend & Studio Admin CMS (`/admin`)**:
+  - HMAC-SHA256 signed HTTP-only cookie authentication (`/admin/login`)
+  - Enquiries tracking, status updates, studio notes, and CSV export (`/api/admin/enquiries?format=csv`)
+  - Full CRUD for Projects, Categories, Services, Blog Posts, FAQs, Homepage Copy, Estimator Rates, and SEO Metadata
+  - Direct image & video uploads (`/api/admin/upload`)
+  - Persistent local JSON database (`data/aavasa-db.json`, auto-seeded on boot) with ready-to-connect Supabase PostgreSQL schema (`supabase/migrations/001_initial_schema.sql`).
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router, Turbopack), React 19, TypeScript
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/turbopack`)
+- **Animations**: GSAP + ScrollTrigger, Framer Motion
+- **Icons**: Lucide React
+- **Database**: Local persistent JSON store + optional Supabase (`@supabase/supabase-js`)
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+2. **Configure environment variables**:
+   Copy `.env.example` to `.env.local` and set your credentials:
+   ```env
+   ADMIN_EMAIL=admin@aavasainterio.com
+   ADMIN_PASSWORD=your-strong-password
+   SESSION_SECRET=your-32-char-random-secret
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   # Optional: Supabase PostgreSQL sync
+   NEXT_PUBLIC_SUPABASE_URL=
+   SUPABASE_SERVICE_ROLE_KEY=
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   # Optional: Studio WhatsApp & Site URL
+   NEXT_PUBLIC_WHATSAPP_NUMBER=919848000000
+   NEXT_PUBLIC_SITE_URL=http://localhost:3000
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. **Run in development**:
+   ```bash
+   npm run dev
+   ```
 
-## Learn More
+4. **Build & run in production**:
+   ```bash
+   npm run build
+   npm run start
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+## Admin Access
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- URL: `/admin/login`
+- Default development credentials (used only if `ADMIN_EMAIL` / `ADMIN_PASSWORD` are unset):
+  - **Email**: `admin@aavasainterio.com`
+  - **Password**: `AavasaAdmin@2026`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Supabase Setup (Optional)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Run `supabase/migrations/001_initial_schema.sql` in your Supabase SQL Editor and populate `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`.
